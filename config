@@ -1,0 +1,127 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+
+    "custom/arch": {
+        "format": "  ",
+        "tooltip": "Arch Linux",
+        "on-click": "wofi --show drun"
+    },
+
+    "custom/spacer": {
+        "format": "  ",
+        "interval": "once"
+    },
+
+    "modules-left": [
+        "custom/arch",
+        "custom/spacer",
+        "custom/workspaces"
+    ],
+    "modules-center": ["sway/window"],
+    "modules-right": [
+        "pulseaudio",
+        "custom/separator",
+        "network",
+        "custom/separator",
+        "cpu",
+        "custom/separator",
+        "memory",
+        "custom/separator",
+        "custom/battery_notify",
+        "battery",
+        "custom/separator",
+        "custom/backlight",
+        "custom/separator",
+        "clock"
+    ],   
+
+    "custom/workspaces": {
+        "exec": "~/.config/waybar/workspace_icons.sh",
+        "interval": 1,
+        "return-type": "markup",
+        "format": "{}"
+    },
+
+    "sway/window": {
+        "format": "{app_id}",
+        "max-length": 50,
+        "rewrite": {
+            "kitty": " Terminal",
+            "codium": " VSCodium",
+            "librewolf": " LibreWolf",
+            "firefox": " Firefox",
+            "DBeaver": " DBeaver",
+            "org.jkiss.dbeaver.core": " DBeaver",
+            "thunar": " Files",
+            "org.gnome.Nautilus": " Files",
+            ".*": ""
+        }
+    },
+
+    "custom/separator": {
+        "format": "|",
+        "interval": "once"
+    },
+
+    "custom/backlight": {
+        "exec": "~/.config/waybar/backlight.sh",
+        "interval": 2,
+        "tooltip": false,
+        "return-type": "markup",
+        "format": "{}"
+    },
+
+    "custom/battery_notify": {
+        "exec": "~/.config/waybar/battery_notify.sh",
+        "interval": 30,
+        "format": "{}",
+        "hide-when-empty": true
+    },
+
+    "clock": {
+        "format": "  {:%Y-%m-%d %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>",
+        "on-click": "gnome-calendar"
+    },
+
+    "cpu": {
+        "format": "  {usage}%"
+    },
+
+    "memory": {
+        "format": "  {used:0.1f}G"
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "   {signalStrength}%",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "",
+        "tooltip-format": "{ifname}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}   {volume}%",
+        "format-muted": "   muted",
+        "format-icons": {
+            "default": ["", ""]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol"
+    },
+
+    "battery": {
+        "format": "{icon}   {capacity}%",
+        "format-charging": "   {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "interval": 30,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "tooltip-format": "Battery: {capacity}%"
+    }
+}

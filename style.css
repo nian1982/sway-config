@@ -1,0 +1,127 @@
+* {
+    border: none;
+    font-family: "Hack Nerd Font";
+    font-size: 14px;
+}
+
+window#waybar {
+    background: rgba(30, 30, 46, 0.9);
+    color: #cdd6f4;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0 10px;
+    margin: 0 4px;
+    font-size: 16px;
+    color: #6c7086;
+}
+
+#workspaces button.focused {
+    color: #89b4fa;
+}
+
+/* Módulos */
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#battery,
+#clock {
+    padding: 0 8px;
+    margin: 0 2px;
+}
+
+/* Separador */
+#custom-separator {
+    color: #6c7086;
+    margin: 0 4px;
+    font-weight: bold;
+}
+
+/* 🔋 batería */
+#battery {
+    color: #a6e3a1; /* verde */
+}
+
+#battery.warning {
+    color: #f9e2af; /* amarillo */
+}
+
+#battery.critical {
+    color: #f38ba8; /* rojo */
+}
+
+#custom-backlight {
+    color: #f9e2af; /* color de sol */
+    padding: 0 8px;
+    margin: 0 2px;
+}
+
+/* 🔊 volumen */
+#pulseaudio {
+    color: #89b4fa;
+}
+
+#pulseaudio.muted {
+    color: #6c7086;
+}
+
+/* 📶 red */
+#network {
+    color: #94e2d5;
+}
+
+#network.disconnected {
+    color: #f38ba8;
+}
+
+#custom-workspaces {
+    padding: 0 10px;
+    font-size: 16px;
+}
+
+* {
+    transition: all 0.2s ease;
+}
+
+#custom-workspaces {
+    padding: 0 10px;
+    font-size: 18px;
+}
+
+/* iconos normales */
+#custom-workspaces span.inactive {
+    color: #6c7086;
+    margin: 0 10px;
+}
+
+/* activo */
+#custom-workspaces span.active {
+    color: #cdd6f4;
+    background: rgba(137, 180, 250, 0.2);
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin: 0 6px;
+    transition: all 0.25s ease;
+}
+
+#custom-arch {
+    font-size: 20px;
+    color: #89b4fa;
+    margin-left: 8px;
+    margin-right: 6px;
+}
+
+#custom-workspaces {
+    font-size: 18px;
+}
+
+#custom-spacer {
+    min-width: 6px;
+}
+
+#custom-arch:hover {
+    background: rgba(137, 180, 250, 0.2);
+    border-radius: 8px;
+}
